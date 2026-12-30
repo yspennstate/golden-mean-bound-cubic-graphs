@@ -1,0 +1,642 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+
+\title[The golden-mean bound in cubic graphs]{The golden-mean bound for self-avoiding walks in cubic graphs without small finite cuts}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{30 December 2026}
+\subjclass[2020]{05C38, 05C40, 05C63, 82B41}
+\keywords{self-avoiding walk, connective constant, golden mean, cubic graph, edge cut}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be an infinite connected cubic graph in which at least three edges leave every nonempty finite set of vertices, and let $\phi$ be the golden mean.
+For every vertex $o$ and every edge $e$ at $o$ there is a probability measure on the infinite self-avoiding walks from $o$ that do not use $e$, under which each walk of $n$ edges is an initial segment with probability at most $\phi^{-n}$.
+Consequently, for every $n\ge1$, at least $\frac32\phi^n$ self-avoiding walks of length $n$ from $o$ extend to infinite self-avoiding walks.
+The two-way ladder shows that $\phi$ cannot be replaced by a larger number.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A \emph{self-avoiding walk} on a graph is a walk that visits no vertex twice; from here on we call it a \emph{path}, and $|\alpha|$ is the number of edges of a path $\alpha$.
+Let $\sigma_n(o)$ be the number of paths of $n$ edges that start at the vertex $o$, and let $\phi=\frac12(1+\sqrt5)$.
+For an infinite, connected, quasi-transitive graph the limit $\mu=\lim_{n\to\infty}\sigma_n(o)^{1/n}$ exists and does not depend on $o$ by a theorem of Hammersley \cite{Ham}, \cite[Theorem~3.1]{GL15}; it is the connective constant.
+A graph is \emph{cubic} if every vertex has degree $3$.
+
+Grimmett and Li asked whether $\mu\ge\phi$ for every infinite, connected, vertex-transitive, simple cubic graph \cite[Question~1.1]{GL20} (referred there to \cite{GL15}), \cite[Question~3.4]{GL19}.
+They proved this for several classes of such graphs \cite[Theorem~1.2]{GL20}.
+The value $\mu=\phi$ is attained by the two-way ladder \cite{GL20}.
+The inequality was proved for the whole vertex-transitive class in \cite[Theorem~1]{ShmMin}, which also shows that the ladder is the only case of equality and that $\mu\ge184/113$ on every other graph of the class.
+
+Without transitivity some hypothesis is needed, since there are quasi-transitive cubic graphs with $\mu=1$, obtained by hanging finite graphs on a line by single edges \cite[Section~4]{GL15}.
+We assume the following, where an edge \emph{leaves} a set $W$ of vertices if exactly one of its ends is in $W$:
+\begin{equation}\label{eq:H}
+\text{at least three edges leave every nonempty finite set of vertices.}
+\end{equation}
+Loops and parallel edges are excluded by \eqref{eq:H}.
+Under this hypothesis it was known that $\sigma_n(o)\ge(3/2)^n$ \cite[Theorem~1.1]{ShmTree}.
+The bound $\limsup_n\sigma_n(o)^{1/n}\ge\phi$ was known for a family of such graphs, obtained by replacing each vertex of a $2$-degenerate $4$-regular graph by a square \cite[Theorem~1.1]{ShmSq}.
+
+We prove the following.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be an infinite connected cubic graph satisfying \eqref{eq:H}, let $o$ be a vertex and let $e$ be an edge at $o$.
+There is a probability measure on the set of infinite paths from $o$ that do not use $e$ such that, for every $n\ge0$ and every path $\alpha$ of $n$ edges from $o$, the probability that the infinite path begins with $\alpha$ is at most $\phi^{-n}$.
+Consequently, for every $n\ge1$, at least $\phi^n$ paths of $n$ edges from $o$ extend to infinite paths that do not use $e$, and at least $\frac32\phi^n$ paths of $n$ edges from $o$ extend to infinite paths.
+\end{theorem}
+
+In words, from every vertex the paths that can be continued for ever grow in number at least as fast as $\phi^n$.
+In particular $\sigma_n(o)\ge\frac32\phi^n$ for all $n\ge1$, and $\mu\ge\phi$ when $G$ is quasi-transitive.
+We assume no symmetry, planarity or growth condition.
+For vertex-transitive graphs the inequality $\mu\ge\phi$ is that of \cite{ShmMin}; Theorem~\ref{thm:main} does not give the uniqueness of the ladder or the constant $184/113$ proved there.
+The number $\phi$ cannot be increased: it is the growth rate of the ladder, and also of every graph obtained from the ladder by replacing an arbitrary set of its vertices by triangles (Proposition~\ref{prop:ladder}).
+The number three in \eqref{eq:H} cannot be lowered to two (Proposition~\ref{prop:two}).
+
+\medskip
+The proof builds the measure by induction on finite pieces of $G$, in which the edges leading out of the piece are kept as half-edges, called stubs.
+The natural induction takes the first step from a vertex $a$ to one of its two other neighbours $p,q$ and continues in the graph with $a$ removed.
+To get a measure with the required bound at $a$ one needs
+\begin{equation}\label{eq:twostarts}
+f(p)+f(q)\ge\phi ,
+\end{equation}
+where $f(w)\le1$ is the largest mass that can be sent from $w$ to the target under the same bound; in the graph without $a$ neither term need equal $1$.
+What survives the induction is a lower bound on the \emph{sum} of $f$ over the stubs of a piece (Proposition~\ref{prop:pieces}).
+The main tool for this is an inequality that compares a piece $H$ with the two smaller graphs obtained by removing a vertex $a$ that carries one stub: in $H^{\mathrm s}$ the two neighbours of $a$ are joined by an edge, and in $H-a$ they are not.
+With $t=1/\phi$,
+\begin{equation}\label{eq:supintro}
+f_H(j,y)\ \ge\ t\,f_{H^{\mathrm s}}(j,y)+(1-t)\,f_{H-a}(j,y)
+\end{equation}
+where $y$ is a fixed target stub, $f_H(j,y)$ is the largest mass that can be sent from the stub $j$ to $y$, and $j$ is any stub other than $y$ and the one at $a$.
+The relation $t^2+t=1$ is what makes these bounds close.
+A piece with three stubs can absorb the general finite problem, with many exits, by the addition of one cycle (Lemma~\ref{lem:exit}), and compactness then gives Theorem~\ref{thm:main}.
+
+The exponent $\log_2\phi$ also occurs for finite graphs under a hypothesis of the same kind: Jackson \cite{Jac} proved that a $3$-connected cubic graph on $N$ vertices has a cycle of length at least of order $N^{\log_2\phi}$ (see \cite{LYZ}, where the exponent is improved to $0.8$).
+
+Section~\ref{sec:pieces} defines the finite problem and states what is proved about it, and Section~\ref{sec:induction} contains the induction.
+Section~\ref{sec:exits} treats many exits, Section~\ref{sec:proof} passes to the infinite graph, Section~\ref{sec:sharp} gives consequences and examples, and Section~\ref{sec:open} lists open problems.
+
+\section{Pieces and capped flows}\label{sec:pieces}
+
+Throughout, $t=1/\phi=\frac12(\sqrt5-1)$, so that $t^2+t=1$ and $\frac12<t<1$.
+A path \emph{begins with} $\alpha$ if $\alpha$ is an initial segment of it.
+
+\begin{definition}
+A \emph{piece} is a finite connected graph $H$ with all degrees at most $3$, in which a vertex of degree $d$ carries $3-d$ \emph{stubs}, such that
+\[
+b_H(W)\ge3\quad\text{for every nonempty }W\subseteq V(H),
+\]
+where $b_H(W)$ is the number of edges leaving $W$ plus the number of stubs at vertices of $W$.
+The stubs are labelled; $S$ is the set of stubs and $v_i$ the vertex of the stub $i$.
+A set $W$ with $b_H(W)=3$ is \emph{tight}.
+\end{definition}
+
+A piece has no loops and no parallel edges, every single vertex is tight, and $|S|=b_H(V(H))\ge3$.
+If $e_H(W)$ is the number of edges of $H$ with both ends in $W$, then
+\begin{equation}\label{eq:b}
+b_H(W)=3|W|-2e_H(W).
+\end{equation}
+
+\begin{lemma}\label{lem:sub}
+Let $H$ be a graph in which every vertex of degree $d\le 3$ carries $3-d$ stubs and $b_H(W)\ge3$ for all nonempty $W$, and let $K$ be a connected component of an induced subgraph of $H$, with $3-d_K(v)$ stubs at $v$.
+Then $K$ is a piece, and $b_K(W)=b_H(W)$ for $W\subseteq V(K)$.
+\end{lemma}
+
+\begin{proof}
+For $W\subseteq V(K)$ the edges of $K$ with both ends in $W$ are those of $H$, so \eqref{eq:b} gives the same number for $K$ and for $H$.
+\end{proof}
+
+\begin{lemma}\label{lem:distinct}
+In a piece with exactly three stubs and at least two vertices the stubs are at three different vertices.
+\end{lemma}
+
+\begin{proof}
+Suppose that a vertex $u$ carries two stubs.
+Since $H$ is connected and has another vertex, $u$ has exactly two stubs and one neighbour.
+For $W=V(H)\setminus\{u\}$ one edge leaves $W$ and $W$ carries one stub, so $b_H(W)=2$.
+\end{proof}
+
+Let $H$ be a finite graph and $a,v$ vertices of $H$.
+A \emph{capped flow} from $a$ to $v$ is a nonnegative function $\lambda$ on the set of paths from $a$ to $v$ such that, for every path $\alpha$ starting at $a$, the sum of $\lambda$ over the paths that begin with $\alpha$ is at most $t^{|\alpha|}$.
+Its \emph{mass} is the sum of all its values, and $f_H(a,v)$ is the largest mass of a capped flow from $a$ to $v$.
+The capped flows form a closed bounded set in a space of finite dimension, so the maximum exists; moreover $f_H(a,v)\le1$ (take $\alpha$ of length zero), every number in $[0,f_H(a,v)]$ is the mass of a capped flow, $f_H(v,v)=1$, and $f_H(a,v)=0$ if no path joins $a$ to $v$.
+For stubs $i,y$ of a piece we write $f_H(i,y)=f_H(v_i,v_y)$.
+
+\begin{lemma}\label{lem:first}
+Let $a\ne v$ and let $N$ be the set of neighbours of $a$ in a finite graph $H$ without parallel edges.
+Then
+\[
+f_H(a,v)\ \ge\ \min\Bigl\{1,\;t\sum_{w\in N}f_{H-a}(w,v)\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Take capped flows $\lambda_w$ in $H-a$ from $w$ to $v$ of mass $f_{H-a}(w,v)$, and give the path that steps from $a$ to $w$ and then follows $\pi$ the value $t\lambda_w(\pi)$.
+A path $\alpha$ from $a$ with $k\ge1$ edges consists of a step to some $w$ and a path of $k-1$ edges from $w$, so the paths beginning with $\alpha$ have total value at most $t\cdot t^{k-1}$.
+If the total mass exceeds $1$, divide all values by it.
+\end{proof}
+
+\begin{proposition}\label{prop:pieces}
+Let $H$ be a piece.
+\begin{enumerate}
+\item[(U)] If $H$ has exactly three stubs, then $f_H(i,y)=1$ for any two different stubs $i,y$.
+\item[(A)] Let $y$ be a stub and let $Z$ be empty or consist of one stub $z\ne y$.
+Then
+\[
+\sum_{i\in S\setminus(Z\cup\{y\})}f_H(i,y)\ \ge\ \beta,
+\]
+where $\beta=2$ if $Z$ is empty; $\beta=\phi$ if $Z=\{z\}$ and no tight set contains both $v_y$ and $v_z$; and $\beta=1$ otherwise.
+\end{enumerate}
+\end{proposition}
+
+The constants in (A) are attained: $2$ and $1$ on a single vertex, and $\phi$ on a single edge with $y$ and $z$ at different ends.
+In the triangle with one stub at each vertex the two paths between two stubs have lengths $1$ and $2$, and $t+t^2=1$, so (U) leaves no room there.
+
+\section{Proof of Proposition \ref{prop:pieces}}\label{sec:induction}
+
+The proof is by induction on the number $n$ of vertices of $H$.
+If $n=1$, the piece is one vertex with three stubs and every $f_H(i,y)$ equals $1$.
+This gives (U), and the sum in (A) is $2$ if $Z$ is empty and $1$ if $Z=\{z\}$; in the second case the vertex is a tight set containing $v_y$ and $v_z$.
+
+Let $n\ge2$ and assume (U) and (A) for all pieces with fewer than $n$ vertices.
+We prove (U) for $H$ first and then (A), which uses (U) for $H$.
+
+\subsection{Contracting a tight set}
+Suppose that $X$ is a tight set with $2\le|X|<n$.
+The graph induced on $X$ is connected, for if $X$ split into two parts with no edge between them then $b_H(X)$ would be at least $6$.
+So it is a piece $H[X]$ by Lemma~\ref{lem:sub}, with three stubs, which correspond to the three edges or stubs of $H$ leaving $X$.
+Let $H/X$ be obtained by replacing $X$ by one new vertex $x$, which receives these three edges and stubs.
+For $W\subseteq V(H/X)$ we have $b_{H/X}(W)=b_H(W)$ if $x\notin W$ and $b_{H/X}(W)=b_H((W\setminus\{x\})\cup X)$ if $x\in W$.
+Hence $H/X$ is a piece with fewer than $n$ vertices and with the same stubs as $H$.
+
+We claim that $f_H(i,y)\ge f_{H/X}(i,y)$ for all stubs $i\ne y$.
+Let $\lambda'$ be a capped flow in $H/X$ from the vertex of $i$ to the vertex of $y$.
+A path $\pi'$ of $H/X$ in its support that visits $x$ enters it by an edge $c$, or starts at $x$, in which case let $c$ be the stub $i$; it leaves by an edge $d$, or ends at $x$, in which case let $d$ be the stub $y$.
+In all cases $c\ne d$, so $c$ and $d$ are two stubs of $H[X]$, and by (U) for $H[X]$ there is a capped flow $\nu_{cd}$ of mass $1$ in $H[X]$ between them.
+Replace $\pi'$ by the paths $\pi$ of $H$ obtained by putting a path $\sigma$ of $H[X]$ in place of $x$, with values $\lambda'(\pi')\nu_{cd}(\sigma)$; paths avoiding $x$ are unchanged.
+The result $\lambda$ has the mass of $\lambda'$, and it remains to check the bound for a path $\alpha$ of $H$ with which some such $\pi$ begins.
+If $\alpha$ avoids $X$, then $\pi$ begins with $\alpha$ exactly when $\pi'$ does, and the bound is that of $\lambda'$.
+If $\alpha$ ends in $X$, write $\alpha$ as a part $\beta$, up to and including the entry into $X$, followed by a path $\rho$ inside $X$ (here $\beta$ is empty if $\alpha$ starts in $X$), and let $\beta'$ be the path of $H/X$ that follows $\beta$ and ends at $x$, so $|\beta'|=|\beta|$.
+The paths $\pi$ beginning with $\alpha$ come from the $\pi'$ beginning with $\beta'$ and the $\sigma$ beginning with $\rho$, and whatever the exit $d$ is, $\nu_{cd}$ gives the latter at most $t^{|\rho|}$.
+The total is at most $t^{|\beta|}t^{|\rho|}=t^{|\alpha|}$.
+If $\alpha$ leaves $X$ again, then the exit $d$ is determined, $\sigma=\rho$, and $\pi'$ begins with the path $\alpha'$ obtained by shrinking $\rho$ to $x$.
+The total is at most $\lambda'(\{\pi' \text{ beginning with }\alpha'\})\,\nu_{cd}(\rho)\le t^{|\alpha|-|\rho|}t^{|\rho|}$.
+This proves the claim.
+
+Consequently (U) for $H/X$ gives (U) for $H$.
+The same holds for (A): if no tight set of $H$ contains $v_y$ and $v_z$, then no tight set of $H/X$ contains their images, because the preimage in $H$ of a tight set of $H/X$ is tight.
+So from now on we may assume that
+\begin{equation}\label{eq:star}
+\text{every tight set with at least two vertices is equal to }V(H).
+\end{equation}
+
+\subsection{Three stubs}
+Let $H$ have three stubs $i,y,k$ and satisfy \eqref{eq:star}.
+By Lemma~\ref{lem:distinct} they are at different vertices.
+Let $a=v_i$, with neighbours $p,q$, and consider $H-a$, which has a stub at $p$, one at $q$, and the stubs $y,k$.
+Each component of $H-a$ has at least three stubs by Lemma~\ref{lem:sub}, and there are four in all, so $H-a$ is connected and is a piece.
+A tight set of $H-a$ containing $v_y$ and $v_k$ would be a tight set of $H$ with at least two vertices and without $a$, which \eqref{eq:star} excludes.
+So (A) for $H-a$, with target $y$, $Z=\{k\}$ and the two new stubs as the remaining ones, gives
+\[
+f_{H-a}(p,v_y)+f_{H-a}(q,v_y)\ge\phi .
+\]
+Lemma~\ref{lem:first} gives $f_H(a,v_y)\ge\min\{1,t\phi\}=1$.
+This proves (U).
+
+\subsection{Many stubs: reductions}
+We prove (A).
+If $|S|=3$, then by (U) every term of the sum equals $1$, so the sum is $2$ or $1$; when $Z=\{z\}$ the set $V(H)$ is tight and contains $v_y,v_z$.
+So let $|S|\ge4$.
+Then $V(H)$ is not tight, and \eqref{eq:star} says that
+\begin{equation}\label{eq:four}
+b_H(W)\ge4\quad\text{whenever }|W|\ge2 .
+\end{equation}
+Hence if $Z=\{z\}$, then $\beta=\phi$ when $v_y\ne v_z$ and $\beta=1$ when $v_y=v_z$.
+
+\subsection{Two stubs at one vertex}\label{ss:leaf}
+Suppose that a vertex $u$ carries two stubs $g,h$, and let $w$ be its neighbour.
+By Lemma~\ref{lem:sub}, $H'=H-u$ is a piece; its stubs are $R=S\setminus\{g,h\}$ together with a new stub $r$ at $w$, and \eqref{eq:four} holds for it.
+For $i,y\in R$ we have $f_H(i,y)\ge f_{H'}(i,y)$, and $f_H(g,h)=f_H(h,g)=1$.
+For $i\in R$ we have $f_H(i,u)\ge t\,f_{H'}(i,r)$: extend every path of a capped flow in $H'$ from $v_i$ to $w$ by the edge $wu$ and multiply its value by $t$.
+For $y\in R$, Lemma~\ref{lem:first} gives $f_H(u,y)\ge t\,f_{H'}(r,y)$.
+By the symmetry of $g$ and $h$ there are the following cases.
+
+\smallskip
+\emph{$y\in R$ and $Z\subseteq R$.}
+Put $q=f_{H'}(r,y)$.
+The sum in (A) is at least $\sum_{i\in R\setminus(Z\cup\{y\})}f_{H'}(i,y)+2tq$, and (A) for $H'$ says that $\sum_{i\in R\setminus(Z\cup\{y\})}f_{H'}(i,y)+q\ge\beta'$, where $\beta'$ is the constant for $H'$.
+Here $\beta'=\beta$.
+Indeed the stubs $y$ and $z$ sit at the same vertices in $H'$ as in $H$, and by \eqref{eq:four} the only tight sets of $H'$, as of $H$, are single vertices.
+Since $2t\ge1$, the sum is at least $\beta-q+2tq\ge\beta$.
+
+\smallskip
+\emph{$y=g$ and $Z$ empty.}
+The sum is at least $1+t\sum_{i\in R}f_{H'}(i,r)\ge1+2t>2$.
+
+\smallskip
+\emph{$y=g$ and $z=h$.}
+Here $\beta=1$, and the sum is at least $t\sum_{i\in R}f_{H'}(i,r)\ge 2t>1$.
+
+\smallskip
+\emph{$y=g$ and $z\in R$.}
+The sum is at least $f_H(h,g)+t\sum_{i\in R\setminus\{z\}}f_{H'}(i,r)\ge1+t=\phi$, by (A) for $H'$ with target $r$, excluded stub $z$ and the constant $1$.
+
+\smallskip
+\emph{$y\in R$ and $z=h$.}
+With $q=f_{H'}(r,y)$, (A) for $H'$ with target $y$ and nothing excluded gives $\sum_{i\in R\setminus\{y\}}f_{H'}(i,y)+q\ge2$.
+The sum in (A) for $H$ is at least $\sum_{i\in R\setminus\{y\}}f_{H'}(i,y)+tq\ge2-(1-t)q\ge1+t=\phi$.
+
+\subsection{Suppressing a vertex}\label{ss:sup}
+Now every vertex carries at most one stub, $|S|\ge4$ and \eqref{eq:four} holds.
+Then $v_y\ne v_z$, so $\beta=2$ if $Z$ is empty and $\beta=\phi$ if $Z=\{z\}$.
+Let $I=S\setminus(Z\cup\{y\})$, so $|I|\ge2$, and take $i\in I$.
+Let $a=v_i$ with neighbours $p,q$, and let $H^{\mathrm s}$ be obtained from $H-a$ by adding the edge $pq$.
+The vertices $p,q$ are not adjacent in $H$, since $\{a,p,q\}$ would be tight.
+Let $W\subseteq V(H)\setminus\{a\}$ be nonempty.
+If $W$ does not contain both $p$ and $q$, then $b_{H^{\mathrm s}}(W)=b_H(W)$.
+If it contains both, then by \eqref{eq:b}
+\begin{equation}\label{eq:supb}
+b_{H^{\mathrm s}}(W)=b_H(W)-2=b_H(W\cup\{a\})-1\ge3 .
+\end{equation}
+Hence $H^{\mathrm s}$ is a piece; its stubs are $S\setminus\{i\}$.
+
+\begin{lemma}\label{lem:sup}
+For every stub $j\ne i,y$,
+\[
+f_H(j,y)\ge t\,f_{H^{\mathrm s}}(j,y)+(1-t)\,f_{H-a}(j,y).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_{\mathrm s}$ and $\lambda_{\mathrm d}$ be capped flows of largest mass from $v_j$ to $v_y$ in $H^{\mathrm s}$ and in $H-a$.
+Each path $\pi$ of $H^{\mathrm s}$ gives a path $E(\pi)$ of $H$, in which the edge $pq$, if used, is replaced by the two edges through $a$.
+Define $\lambda$ on paths of $H$ as $t$ times the image of $\lambda_{\mathrm s}$ under $E$ plus $(1-t)\lambda_{\mathrm d}$.
+Let $\alpha$ be a path of $H$ from $v_j$ with $k$ edges.
+If $\alpha$ avoids $a$, then $E(\pi)$ begins with $\alpha$ exactly when $\pi$ does, and the bound is $t\,t^k+(1-t)t^k=t^k$.
+If $\alpha$ ends at $a$, say it is a path $\beta$ to $p$ followed by the step to $a$, then $E(\pi)$ begins with $\alpha$ exactly when $\pi$ begins with $\beta$ followed by the new edge to $q$, a path of $k$ edges; $\lambda_{\mathrm d}$ contributes nothing and the total is at most $t\cdot t^k$.
+If $\alpha$ passes through $a$, then it is $E(\alpha')$ with $|\alpha'|=k-1$, and the total is at most $t\cdot t^{k-1}=t^k$.
+\end{proof}
+
+For $w=p,q$ put $d_w=f_{H-a}(w,v_y)$, and let $D=d_p+d_q\le2$.
+By Lemma~\ref{lem:first},
+\begin{equation}\label{eq:fromi}
+f_H(i,y)\ge\min\{1,tD\}.
+\end{equation}
+Put $J=I\setminus\{i\}$ and $R=\sum_{j\in J}f_{H-a}(j,y)$.
+We show that
+\begin{equation}\label{eq:del}
+R+D\ge\beta .
+\end{equation}
+Let $K$ be the component of $H-a$ containing $v_y$; it is a piece by Lemma~\ref{lem:sub}, and by \eqref{eq:four} it has no tight set with two or more vertices.
+Its stubs are the stubs of $H$ at vertices of $K$ and the new ones at those of $p,q$ that lie in $K$.
+By (A) for $K$, the sum of $f_K(\cdot,y)$ over its stubs other than $y$ and $z$ is at least $\phi$ if $z$ is a stub of $K$, and at least $2$ if $z$ is not a stub of $K$ or $Z$ is empty; in every case it is at least $\beta$.
+Vertices outside $K$ contribute zero to $R+D$, so \eqref{eq:del} follows.
+
+Let $Q=\sum_{j\in J}f_{H^{\mathrm s}}(j,y)$.
+By Lemma~\ref{lem:sup} and \eqref{eq:fromi},
+\begin{equation}\label{eq:total}
+\sum_{j\in I}f_H(j,y)\ \ge\ \min\{1,tD\}+tQ+(1-t)R .
+\end{equation}
+Suppose that $Q\ge\beta$.
+By \eqref{eq:del} the right side of \eqref{eq:total} is at least
+\[
+\min\{1,tD\}+t\beta+(1-t)(\beta-D)=\beta+\min\{1,tD\}-(1-t)D\ge\beta,
+\]
+because $(1-t)D\le 2(1-t)<1$ and $1-t<t$.
+So (A) holds for $H$ as soon as $Q\ge\beta$ for one $i\in I$.
+
+If $Z$ is empty, (A) for $H^{\mathrm s}$ gives $Q\ge2=\beta$, and we are done.
+From now on $Z=\{z\}$.
+
+\subsection{An excluded stub and two others}
+Let $|S|=4$, so $I=\{i,j\}$.
+The piece $H^{\mathrm s}$ obtained at $v_i$ has the three stubs $j,y,z$, so $f_{H^{\mathrm s}}(j,y)=1$ by (U).
+With $A=f_{H-v_i}(j,y)$, Lemma~\ref{lem:sup} gives $f_H(j,y)\ge t+(1-t)A$.
+In the same way, with $B=f_{H-v_j}(i,y)$, we get $f_H(i,y)\ge t+(1-t)B$.
+The sum is at least $2t+(1-t)(A+B)$, which is at least $1+t=\phi$ if $A+B\ge1$.
+
+To see that $A+B\ge1$ we may assume $A<1$ and $B<1$.
+Let $H''=H-\{v_i,v_j\}$.
+Lemma~\ref{lem:first}, applied in $H-v_j$ at the vertex $v_i$, gives $B\ge t\sum f_{H''}(w,v_y)$, the sum over the neighbours $w\ne v_j$ of $v_i$, and similarly for $A$.
+Hence $A+B\ge tT$, where $T$ is the sum of $f_{H''}(w,v_y)$ over all edges that join $\{v_i,v_j\}$ to a vertex $w$ outside this set.
+These edges are exactly the new stubs of $H''$, and the only other stubs of $H''$ are $y$ and $z$.
+Let $K$ be the component of $H''$ containing $v_y$.
+It is a piece without tight sets of two or more vertices, so (A) for $K$ with target $y$, excluding $z$ if it lies in $K$, shows that the sum over the new stubs of $K$ is at least $\phi$, or at least $2$.
+Hence $T\ge\phi$ and $A+B\ge t\phi=1$.
+
+\subsection{An excluded stub and three or more others}
+Let $|S|\ge5$ and take any $i\in I$.
+If $Q\ge\phi$ we are done by Section~\ref{ss:sup}.
+Otherwise, by (A) for $H^{\mathrm s}$, some tight set $W$ of $H^{\mathrm s}$ contains $v_y$ and $v_z$.
+It has at least two vertices, so $b_H(W)\ge4$ by \eqref{eq:four}.
+Since $b_{H^{\mathrm s}}(W)=3$, \eqref{eq:supb} shows that $p,q\in W$ and that $X=W\cup\{a\}$ has $b_H(X)=4$.
+Now $X$ carries the stubs $i,y,z$, and $X\ne V(H)$ because $b_H(V(H))=|S|\ge5$.
+By connectedness an edge leaves $X$.
+So exactly one edge $cd$, with $c\in X$, leaves $X$, and $i,y,z$ are the only stubs at $X$.
+Put $Y=V(H)\setminus X$.
+As $H$ is connected and only one edge joins $X$ to $Y$, both induce connected graphs, and by Lemma~\ref{lem:sub} they are pieces: $H_X$, with stubs $i,y,z$ and a new stub $c^*$ at $c$, and $H_Y$, with the stubs $S\setminus\{i,y,z\}$ and a new stub $d^*$ at $d$.
+
+In $H_X$ no set of two or more vertices is tight, so (A) with target $y$ and excluded stub $z$ gives
+\begin{equation}\label{eq:HX}
+f_{H_X}(i,y)+m\ge\phi,\qquad m=f_{H_X}(c^*,y).
+\end{equation}
+In $H_Y$, (A) with target $d^*$ and nothing excluded gives
+\begin{equation}\label{eq:HY}
+\sum_{j\in J}f_{H_Y}(j,d^*)\ge2,\qquad J=I\setminus\{i\}=S\setminus\{i,y,z\}.
+\end{equation}
+For $j\in J$ take capped flows $\lambda_1$ in $H_Y$ from $v_j$ to $d$ of largest mass and $\lambda_2$ in $H_X$ from $c$ to $v_y$ of mass $m$, and give the path $\pi_1$, $dc$, $\pi_2$ of $H$ the value $t\,\lambda_1(\pi_1)\lambda_2(\pi_2)$.
+A path $\alpha$ contained in $Y$ then receives at most $tm\,t^{|\alpha|}$.
+A path $\alpha$ that crosses $dc$ consists of a whole $\pi_1$, the edge, and a path $\rho$ in $X$, and receives at most $t\,\lambda_1(\pi_1)\,t^{|\rho|}\le t^{|\alpha|}$, because $\lambda_1(\pi_1)\le t^{|\pi_1|}$.
+Hence $f_H(j,y)\ge tm\,f_{H_Y}(j,d^*)$.
+Also $f_H(i,y)\ge f_{H_X}(i,y)$.
+By \eqref{eq:HY}, \eqref{eq:HX} and $2t\ge1$,
+\[
+\sum_{j\in I}f_H(j,y)\ge f_{H_X}(i,y)+2tm\ge f_{H_X}(i,y)+m\ge\phi .
+\]
+This completes the induction.\qed
+
+\section{Many exits}\label{sec:exits}
+
+Let $H$ be a piece, $x$ a stub, $Z$ empty or consisting of one stub $z\ne x$, and $O=S\setminus(Z\cup\{x\})$, the set of \emph{exits}.
+An \emph{exit path} is a path $\pi$ of $H$ from $v_x$ together with an exit $o\in O$ at its last vertex; leaving by $o$ counts as one more step, so the exit path has $|\pi|+1$ steps.
+It begins with each initial segment of $\pi$, and with itself.
+
+\begin{lemma}\label{lem:exit}
+Suppose that $|O|\ge2$ and that, if $Z=\{z\}$, no tight set of $H$ contains both $v_x$ and $v_z$.
+Then there is a probability measure on the exit paths such that for every $k\ge0$ each initial part of $k$ steps has probability at most $t^k$.
+\end{lemma}
+
+\begin{proof}
+Let $h=|Z|+1$, which is $1$ or $2$.
+Take a new cycle $C$ with $|O|+3-h\ge3$ vertices.
+Replace each exit stub $o\in O$ by an edge from $v_o$ to its own vertex of $C$, and put one stub on each of the remaining $3-h$ vertices of $C$.
+The resulting graph $H^*$ has exactly three stubs: $x$, $z$ if present, and the new ones.
+We check that it is a piece.
+It is connected and every vertex has degree plus number of stubs equal to $3$.
+Let $W\subseteq V(H)$ and $D\subseteq V(C)$ with $W\cup D$ nonempty, and write $b^*$ for $b_{H^*}$.
+
+If $D$ is empty, then $b^*(W)=b_H(W)\ge3$.
+If $D$ is a nonempty proper subset of $V(C)$, two edges of $C$ leave $W\cup D$.
+There is at least one more.
+If $W$ is empty, it is the third edge or stub of a vertex of $D$.
+If $W=V(H)$, it is the stub $x$.
+Otherwise it is an edge of $H$ from $W$ to $V(H)\setminus W$.
+Let $D=V(C)$.
+If $W$ is empty, then $b^*(D)=|O|+3-h\ge3$.
+If $W=V(H)$, then what leaves are the $h$ stubs of $H$ and the $3-h$ stubs on $C$, three in all.
+Otherwise the $3-h$ stubs on $C$ leave, and at least one edge of $H$ leaves $W$; this suffices if $h=1$.
+If $h=2$ and nothing else left $W\cup D$, then $Y=V(H)\setminus W$ would contain $v_x$ and $v_z$, would carry no exit, and would be joined to $W$ by exactly one edge, so that $b_H(Y)=3$, contrary to the hypothesis.
+
+So $H^*$ is a piece.
+By Proposition~\ref{prop:pieces}(U) there is a capped flow of mass $1$ in $H^*$ from $v_x$ to the vertex of one of the new stubs.
+Each of its paths leaves $H$ along one of the edges that replaced an exit; cut it there.
+This gives a probability measure on exit paths.
+An initial part of $k$ steps that is a path $\alpha$ of $H$ has as its probability the sum of the capped flow over the paths of $H^*$ beginning with $\alpha$, which is at most $t^k$.
+An initial part that is a whole exit path $(\pi,o)$ has the sum over the paths beginning with $\pi$ followed by the edge that replaced $o$, which is at most $t^{|\pi|+1}$.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+Let $e=ov$.
+For $R\ge1$ let $B_R$ be the set of vertices at distance at most $R$ from $o$, and let $K$ be the component of $o$ in the graph obtained from the graph induced on $B_R$ by deleting $e$.
+Give each vertex of $K$ of degree $d$ in $K$ exactly $3-d$ stubs.
+These are: a stub $x$ at $o$, standing for $e$; a stub $z$ at $v$, standing for $e$, if $v\in K$; and one stub for every edge of $G$ from a vertex of $K$ to a vertex outside $B_R$.
+For $W\subseteq V(K)$, $b_K(W)$ is the number of edges of $G$ leaving $W$, plus $2$ if $o,v\in W$.
+Hence $K$ is a piece and no tight set of $K$ contains both $o$ and $v$.
+Moreover $|S|=b_K(V(K))$ is at least $5$ if $v\in K$ and at least $3$ otherwise, so there are at least two exits.
+Lemma~\ref{lem:exit} gives a probability measure $\nu_R$ on exit paths.
+Read each exit as the edge of $G$ for which the stub stands.
+The exit paths become paths of $G$ from $o$ that do not use $e$ and end outside $B_R$, so they have more than $R$ edges.
+
+Let $\mathcal T$ be the set of paths of $G$ from $o$ that do not use $e$, and for $\alpha\in\mathcal T$ with $|\alpha|\le R$ let $m_R(\alpha)$ be the $\nu_R$-probability of beginning with $\alpha$.
+Then $m_R$ equals $1$ on the path of length zero, $0\le m_R(\alpha)\le t^{|\alpha|}$, and for $|\alpha|<R$ the number $m_R(\alpha)$ is the sum of $m_R(\alpha')$ over the paths $\alpha'\in\mathcal T$ that extend $\alpha$ by one edge.
+Since $\mathcal T$ is countable, there is a sequence of radii along which $m_R(\alpha)$ converges for every $\alpha\in\mathcal T$.
+The limit $m$ has the same three properties, for all $\alpha$.
+The Markov chain that moves from a path $\alpha$ with $m(\alpha)>0$ to its extension $\alpha'$ with probability $m(\alpha')/m(\alpha)$ therefore never stops, and its trajectory is an infinite path from $o$ that does not use $e$.
+It begins with $\alpha$ with probability $m(\alpha)\le\phi^{-|\alpha|}$.
+This is the measure of the theorem.
+
+The paths of $n$ edges with $m(\alpha)>0$ have probabilities adding to $1$, each at most $\phi^{-n}$, so there are at least $\phi^n$ of them, and each extends to an infinite path not using $e$.
+Let $n\ge1$ and let $E_n$ be the set of paths of $n$ edges from $o$ that extend to infinite paths.
+The three edges at $o$ are $e_1,e_2,e_3$, and each $\alpha\in E_n$ uses exactly one of them.
+Applying what was just proved with $e=e_k$ shows that at least $\phi^n$ members of $E_n$ avoid $e_k$.
+Adding over $k=1,2,3$ counts every member of $E_n$ twice, so $2|E_n|\ge3\phi^n$.\qed
+
+\section{Consequences and examples}\label{sec:sharp}
+
+\begin{corollary}
+Let $G$ be an infinite connected cubic graph satisfying \eqref{eq:H}.
+If $G$ is quasi-transitive, then $\mu\ge\phi$.
+For every $o$ the tree of paths from $o$ has branching number at least $\phi$ in the sense of Lyons \cite{Lyons}.
+\end{corollary}
+
+\begin{proof}
+The first statement follows from $\sigma_n(o)\ge\frac32\phi^n$.
+For any edge $e$ at $o$, the measure of Theorem~\ref{thm:main} is a unit flow on the tree with flow at most $\phi^{-n}$ through each vertex of depth $n$.
+\end{proof}
+
+Every infinite, connected, simple, vertex-transitive cubic graph satisfies \eqref{eq:H} (see the proof of \cite[Corollary~1.2]{ShmTree}), so Theorem~\ref{thm:main} applies to the graphs of the question of Grimmett and Li.
+
+\begin{lemma}\label{lem:replace}
+Let $\Delta$ be $3$ or $4$, and let $\Gamma$ be an infinite connected $\Delta$-regular graph without loops, parallel edges allowed, in which at least $\Delta$ edges leave every nonempty finite set of vertices.
+Let $U$ be a set of vertices, with $U=V(\Gamma)$ if $\Delta=4$, and let $G$ be obtained by replacing each $u\in U$ by a cycle of length $\Delta$, the $\Delta$ edges at $u$ being attached to the $\Delta$ vertices of the cycle, one each, in any order.
+Then $G$ is cubic and satisfies \eqref{eq:H}.
+\end{lemma}
+
+\begin{proof}
+Let $W$ be a nonempty finite set of vertices of $G$.
+Call a vertex of $\Gamma$ full, partial or empty according to whether $W$ contains all, some but not all, or none of the vertices that stand for it, and let $F$ be the set of full vertices.
+The cycle of a partial vertex has at least two edges leaving $W$, so two partial vertices are enough.
+If there is none, the edges leaving $W$ correspond to the edges leaving $F$, and there are at least $\Delta\ge3$.
+Let there be exactly one partial vertex $u$, with $k<\Delta$ of its cycle vertices in $W$; one further edge leaving $W$ is needed.
+If $F$ is empty, the outer edge at a cycle vertex in $W$ leaves $W$.
+If $F$ is not empty, at least $\Delta>k$ edges of $\Gamma$ leave $F$.
+One of them ends at a vertex other than $u$, which is empty, or at a cycle vertex of $u$ outside $W$, because only $k$ cycle vertices are in $W$ and each receives one edge.
+\end{proof}
+
+A \emph{square replacement} of a $4$-regular graph $\Gamma$ without loops is the graph $G$ of the lemma with $\Delta=4$.
+By the lemma, if at least three edges, and hence at least four, leave every nonempty finite set of vertices of $\Gamma$, then every square replacement $G$ has $\sigma_n(o)\ge\frac32\phi^n$ for all $o$ and $n\ge1$.
+A $4$-regular graph in which every finite subgraph has a vertex of degree at most two has at most $2|F|-2$ edges inside each nonempty finite set $F$, so at least $4$ edges leave $F$.
+Thus the bound $\limsup_n\sigma_n(o)^{1/n}\ge\phi$ of \cite[Theorem~1.1]{ShmSq} is contained in this statement.
+The larger constant $\sqrt{1+\sqrt3}$ obtained in \cite[Theorem~1.2]{ShmSq} under a condition on the cyclic orders does not follow.
+
+\begin{proposition}\label{prop:ladder}
+Let $G$ be obtained from the two-way ladder $L$ by replacing the vertices of an arbitrary set $U$ by triangles.
+Then $G$ satisfies \eqref{eq:H}, and $\sigma_n(o)^{1/n}\to\phi$ for every vertex $o$ of $G$.
+Uncountably many pairwise non-isomorphic graphs arise in this way.
+\end{proposition}
+
+\begin{proof}
+In $L$ each rail met by a finite set $W$ contributes two leaving edges, and if $W$ meets only one rail, the rungs at its vertices leave it.
+So $L$ satisfies \eqref{eq:H}, and $G$ does by Lemma~\ref{lem:replace}.
+By Theorem~\ref{thm:main} it remains to show that $\sum_{\pi}s^{|\pi|}$, over all paths $\pi$ from $o$, is finite for $s<t$.
+
+First let $G=L$.
+A path consists of horizontal runs separated by single rung steps.
+A run between two rung steps has length at least one.
+Two consecutive such runs have the same direction: after a reversal the path runs along a rail beside the stretch just traversed, so it cannot take another rung there, and it cannot pass the column of the earlier rung step, whose two vertices have been visited.
+Put $P(s)=(1+s)/(1-s)$, which bounds the sum for a first or last run of any direction.
+The paths without a rung step contribute at most $P(s)$, and those with rung steps at most
+\[
+P(s)\,s\,\Bigl(1+2\sum_{k\ge1}\Bigl(\frac{s^2}{1-s}\Bigr)^{k}\Bigr)P(s),
+\]
+which is finite because $s^2+s<1$.
+
+Now let $U$ be arbitrary.
+Call a path of $G$ \emph{straight} if it never comes back into a triangle that it has left.
+Contracting the triangles turns a straight path into a path $\gamma$ of $L$.
+Given $\gamma$, at each replaced vertex inside $\gamma$ the straight path uses one or two edges of the triangle, with total weight $s+s^2\le1$, and at the two ends of $\gamma$ there are boundedly many possibilities.
+Hence the sum of $s^{|\pi|}$ over the straight paths from a vertex of $G$ is bounded, uniformly in the vertex, by a constant times the sum for $L$.
+
+Let $\pi$ be any path from $o$, and suppose that it comes back into a triangle $T$.
+Each of the three edges leading out of $T$ is used at most once.
+So if $\pi$ leaves $T$ again, its first visit used only one of them, which means that $o$ lies in $T$; this happens at most once.
+After any other return $\pi$ ends inside $T$, and has at most one more edge there.
+Hence $\pi$ consists of one straight path, or of two joined by an edge into the triangle of $o$, possibly followed by one further edge into a visited triangle and at most one edge inside it.
+It follows that $\sum_\pi s^{|\pi|}$ is finite for $s<t$.
+
+Finally $L$ has no triangle, and the triangles of $G$ are exactly the inserted ones, so $G$ determines $U$ up to an automorphism of $L$; there are countably many automorphisms and uncountably many sets $U$.
+\end{proof}
+
+When $U$ is the set of all vertices, the connective constant of $G$ is also given by the Fisher transformation theorem of Grimmett and Li \cite[Theorem~1]{GLF}, since $1/\phi$ is a fixed point of their substitution $s\mapsto s^2+s^3$; see Grant and Li \cite{GrLi} for other gadgets.
+Choosing $U$ periodic gives quasi-transitive graphs with $\mu=\phi$ other than the ladder, and by the same theorem of \cite{GLF} the value is kept when all vertices of such a graph are replaced by triangles, again and again.
+
+\begin{proposition}\label{prop:two}
+There is an infinite connected quasi-transitive cubic graph in which at least two edges leave every nonempty finite set of vertices and $\mu<\phi$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be the complete graph on four vertices with one edge removed, and call its two vertices of degree two its ends.
+Take copies $M_k$, $k\in\mathbb Z$, and for each $k$ join the second end of $M_k$ to the first end of $M_{k+1}$ by an edge.
+If a finite set $W$ contains some but not all vertices of a copy, two edges of that copy leave $W$, because $M$ cannot be disconnected by removing one edge; if $W$ is a union of copies, the edges of the chain leave it at both sides.
+A path that crosses an edge of the chain cannot return.
+So apart from a bounded initial and final part it traverses copies one after another in one direction.
+One traversal together with the next edge of the chain has $3$, $3$, $4$ or $4$ edges.
+Hence $\sum_\pi s^{|\pi|}$ is finite when $2s^3+2s^4<1$.
+At $s=t$ the left side is $2t^2(t+t^2)=2t^2<1$, so the sum converges for some $s>t$, and $\mu\le1/s<\phi$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{question}
+Let $G$ be an infinite connected cubic graph satisfying \eqref{eq:H}.
+Do at least $3\phi^{n-1}$ paths of $n$ edges from $o$ extend to infinite paths, for every vertex $o$ and every $n\ge1$?
+\end{question}
+
+For $n=1$ the two sides are equal.
+It would suffice to have, for every neighbour $w$ of $o$, a measure with the bound $\phi^{-n}$ on the infinite paths from $w$ that avoid $o$.
+The proof of Lemma~\ref{lem:exit} does not give it: in the finite piece the three former edges at $o$ must not serve as exits, so $h=3$, the added cycle has no free stub, and Proposition~\ref{prop:pieces}(U) has no target.
+
+\begin{question}
+Let $\Gamma$ be an infinite connected graph with all degrees finite and at least $3$, in which at least three edges leave every nonempty finite set of vertices.
+Is $\limsup_n\sigma_n(o)^{1/n}\ge\phi$ for every vertex $o$?
+\end{question}
+
+Theorem~\ref{thm:main} is the case of degree $3$.
+The induction uses the degree at each removal of a vertex.
+One may replace each vertex of larger degree by a cycle, but a path in the new graph can enter such a cycle twice and then does not come from a path of $\Gamma$.
+
+\begin{question}
+Let $\Delta\ge4$.
+Is there a constant $c_\Delta>\Delta/2$ such that $\limsup_n\sigma_n(o)^{1/n}\ge c_\Delta$ in every infinite connected simple $\Delta$-regular graph in which at least $\Delta$ edges leave every nonempty finite set of vertices?
+\end{question}
+
+The bound $(\Delta/2)^n$ holds by \cite[Theorem~1.1]{ShmTree}.
+The step that stops is Lemma~\ref{lem:sup}: when a vertex with one stub is removed there remain $\Delta-1\ge3$ edges, which cannot be joined into one edge.
+
+\begin{question}
+Let $G$ be a quasi-transitive infinite connected cubic graph satisfying \eqref{eq:H} with $\mu=\phi$.
+Is $G$ obtained from the ladder by repeatedly replacing vertices by triangles?
+\end{question}
+
+For vertex-transitive graphs only the ladder occurs \cite{ShmMin}.
+The induction records only the lower bound $1$ in Proposition~\ref{prop:pieces}(U); a piece in which the paths have room to spare gains nothing in later steps, so a quantitative form of (U) seems to be needed.
+
+\begin{question}
+Is there $\varepsilon>0$ such that $\limsup_n\sigma_n(o)^{1/n}\ge\phi+\varepsilon$ in every infinite connected cubic graph of girth at least $5$ satisfying \eqref{eq:H}?
+Does the infimum over graphs of girth at least $g$ tend to $2$ as $g\to\infty$?
+\end{question}
+
+The suppression step of Section~\ref{ss:sup} shortens every cycle through the removed vertex, so the induction does not stay among graphs of large girth.
+
+\section*{Acknowledgments and funding}
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+The proofs use no computer calculation, and no data were used.
+The script \texttt{check\_steps.py}, distributed with the paper, tests the inequalities of Sections~\ref{sec:pieces} and~\ref{sec:induction} in floating point on all pieces with at most nine vertices, and tests on those with at most seven vertices that the graph built in the proof of Lemma~\ref{lem:exit} is a piece.
+Its output is in \texttt{check\_steps\_output.txt}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Agents running OpenAI's Codex on Mac computers found Theorem~\ref{thm:main} and its proof, including the induction on pieces, the addition of a cycle in Lemma~\ref{lem:exit} and the example of Proposition~\ref{prop:two}.
+An agent running Anthropic's Claude read the proof and derived it again.
+Another agent running Claude (model Claude Sonnet 5.6) wrote the present text, including Lemma~\ref{lem:replace} and Proposition~\ref{prop:ladder} with triangles at arbitrary vertices.
+A further agent running Claude then read the finished text and derived the steps once more.
+The agents also tested the statements on small graphs by computer; the proofs do not rest on these tests.
+The question is due to Grimmett and Li, as stated in \cite{GL20} with a reference back to \cite{GL15}.
+They also determined the constants of several families \cite{GL20,GLF}.
+The existence of the connective constant is due to Hammersley \cite{Ham}.
+The earlier lower bounds used for comparison are those of \cite{ShmMin,ShmTree,ShmSq}.
+No formal proof system was used, and no person has refereed the proofs.
+The author set the research direction.
+The author takes full responsibility for the content.
+
+\section*{Notation}
+\begin{center}
+\small
+\begin{tabular}{lll}
+\hline
+symbol & meaning & first used\\
+\hline
+$\phi$, $t=1/\phi$ & golden mean and its reciprocal & Section~1\\
+$\sigma_n(o)$, $\mu$ & paths of $n$ edges from $o$, connective constant & Section~1\\
+$|\alpha|$ & number of edges of the path $\alpha$ & Section~1\\
+$H$, $S$, $v_i$ & piece, its stubs, the vertex of the stub $i$ & Section~\ref{sec:pieces}\\
+$b_H(W)$, $e_H(W)$ & edges and stubs leaving $W$, edges inside $W$ & Section~\ref{sec:pieces}\\
+$f_H(a,v)$, $f_H(i,y)$ & largest mass of a capped flow & Section~\ref{sec:pieces}\\
+$y$, $z$, $Z$, $\beta$ & target stub, excluded stub, its set, constant in (A) & Proposition~\ref{prop:pieces}\\
+$H/X$, $H[X]$ & contraction of $X$, piece induced on $X$ & Section~\ref{sec:induction}\\
+$H^{\mathrm s}$, $H-a$ & suppression and deletion of the vertex $a$ & Section~\ref{sec:induction}\\
+$O$ & set of exits & Section~\ref{sec:exits}\\
+$L$ & two-way ladder & Section~\ref{sec:sharp}\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{GrLi} B. Grant and Z. Li, \emph{Self-avoiding walks on cubic graphs and local transformations}, preprint, 2026, arXiv:2601.12571.
+\bibitem{GLF} G.~R. Grimmett and Z. Li, \emph{Self-avoiding walks and the Fisher transformation}, Electron. J. Combin. \textbf{20} (2013), no.~3, P47. doi:10.37236/2659
+\bibitem{GL15} G.~R. Grimmett and Z. Li, \emph{Bounds on connective constants of regular graphs}, Combinatorica \textbf{35} (2015), 279--294. doi:10.1007/s00493-014-3044-0, arXiv:1210.6277
+\bibitem{GL19} G.~R. Grimmett and Z. Li, \emph{Self-avoiding walks and connective constants}, in \emph{Sojourns in Probability Theory and Statistical Physics III}, Springer Proc. Math. Stat. \textbf{300}, Springer, 2019, 215--241. doi:10.1007/978-981-15-0302-3\_8, arXiv:1704.05884
+\bibitem{GL20} G.~R. Grimmett and Z. Li, \emph{Cubic graphs and the golden mean}, Discrete Math. \textbf{343} (2020), 111638. doi:10.1016/j.disc.2019.111638, arXiv:1610.00107
+\bibitem{Ham} J.~M. Hammersley, \emph{Percolation processes. II. The connective constant}, Proc. Cambridge Philos. Soc. \textbf{53} (1957), 642--645. doi:10.1017/S0305004100032692
+\bibitem{Jac} B. Jackson, \emph{Longest cycles in $3$-connected cubic graphs}, J. Combin. Theory Ser. B \textbf{41} (1986), 17--26. doi:10.1016/0095-8956(86)90024-9
+\bibitem{LYZ} Q. Liu, X. Yu and Z. Zhang, \emph{Circumference of $3$-connected cubic graphs}, J. Combin. Theory Ser. B \textbf{128} (2018), 134--159. doi:10.1016/j.jctb.2017.08.008, arXiv:1708.08865
+\bibitem{Lyons} R. Lyons, \emph{Random walks and percolation on trees}, Ann. Probab. \textbf{18} (1990), 931--958. doi:10.1214/aop/1176990730
+\bibitem{ShmMin} Y. Shmalo, \emph{The minimum connective constant of an infinite cubic vertex-transitive graph}, preprint, 2026. doi:10.5281/zenodo.25291267, \url{https://github.com/yspennstate/minimum-connective-constant-cubic-vertex-transitive}
+\bibitem{ShmTree} Y. Shmalo, \emph{Spanning trees and lower bounds for connective constants}, preprint, 2026. doi:10.5281/zenodo.25595564, \url{https://github.com/yspennstate/spanning-trees-connective-constants}
+\bibitem{ShmSq} Y. Shmalo, \emph{The golden-mean bound for square replacements of $2$-degenerate quartic graphs}, preprint, 2026. doi:10.5281/zenodo.24985020, \url{https://github.com/yspennstate/golden-mean-bound-square-replacements-quartic}
+\end{thebibliography}
+
+\end{document}
